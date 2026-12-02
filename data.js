@@ -5,7 +5,7 @@
 // ============================================================
 window.TRIP = {
   title: "釜山跨年 2026→2027",
-  updated: "2026-11-22",
+  updated: "2026-12-02",
 
   // 愛心按鈕用的 Firebase 設定（空白 = 不顯示愛心）
   firebase: { projectId: "busan-countdown", apiKey: "AIzaSyBLx2xd9LAudbNWqBOyjXE1-ZHiXt4-MOw" },
@@ -62,9 +62,11 @@ window.TRIP = {
       summary: "跨年夜：龍宮寺、天空膠囊、無人機秀",
       items: [
         { time: "早上", title: "醫美（想做的人）", spot: "beauty", optional: true, note: "想當天有效果的人和羅排這天，1/1 很多診所休息。趕不上龍宮寺就到松亭會合" },
-        { time: "上午", title: "海東龍宮寺", spot: "yonggungsa" },
-        { time: "中午", title: "松亭搭天空膠囊回海雲台", spot: "blueline", ticket: true },
-        { time: "16:00", title: "回住處休息" },
+        { time: "上午", title: "海東龍宮寺", spot: "yonggungsa", note: "13:30 前離開，到青沙浦要留 1 小時以上" },
+        { time: "13:30", title: "計程車到松亭，搭海岸列車到青沙浦", spot: "blueline", ticket: true, note: "計程車約 10 分。列車可用 Busan Pass，現場買，跨年可能人多" },
+        { time: "15:00", title: "天空膠囊 2 人座（青沙浦→尾浦）", spot: "blueline", note: "已訂。15:00–15:30 之間上車，遲到可能不能搭" },
+        { time: "16:00", title: "天空膠囊 4 人座（青沙浦→尾浦）", spot: "blueline", note: "已訂。16:00–16:30 之間上車，現場要排隊" },
+        { time: "17:20", title: "日落，從尾浦走回住處休息" },
         { time: "晚上", title: "跨年夜餐廳／酒吧", tbd: true, note: "12 月中公告後再看能不能訂位" },
         { time: "20:00", title: "廣安里跨年活動", spot: "countdown", note: "去年：22:40 演唱會、23:56 無人機、24:00 倒數。21:00 起 Wi-Fi 暫停，先下載離線地圖" },
         { time: "00:10", title: "回海雲台", note: "走到民樂站搭車，避開廣安站人潮" }
@@ -178,7 +180,7 @@ window.TRIP = {
       photo: {"src": "photos/blueline.jpg", "by": "網路圖片"},
       short: "沿著海岸走的觀光小火車",
       desc: "用舊鐵道改成的海岸觀光路線。天空膠囊走尾浦到青沙浦這一段，在高架上慢慢開，一台一組人，約 30 分。海岸列車是面海座位的車廂，從尾浦一路開到松亭。",
-      facts: ["天空膠囊每台最多 4 人，6 人訂 2 台", "12/31 的票 12/1 官網開賣", "海岸列車可用 Busan Pass"] },
+      facts: ["天空膠囊每台最多 4 人，6 人訂 2 台", "12/31 已訂：15:30 2 人座、16:30 4 人座", "海岸列車可用 Busan Pass"] },
     "cheongsapo": { area: "haeundae", name: "青沙浦步道・踏石展望台", ko: "청사포 다릿돌전망대", tag: "청사포", tagZh: "青沙浦",
       hours: "步道 24 小時；踏石展望台 09:00–18:00", len: "1–2 小時", rain: false, best: "12/31 坐完天空膠囊順路走",
       short: "沿著海岸走的步道和海上展望台",
@@ -337,14 +339,14 @@ window.TRIP = {
     { title: "誰要做醫美、做什麼", note: "1/2 上午最多 5 人；想當天有效果的人和羅排 12/31 早上", done: false },
     { title: "元旦遊艇要在 1/1 還是改 1/2", note: "", result: "改到 1/2（六）晚上，羅搭不到", done: true },
     { title: "1/4 林、高要去哪", note: "慶州／影島／機張三選一", done: false },
-    { title: "天空膠囊怎麼分組", note: "每台最多 4 人，6 人分 4+2 或 3+3", done: false },
+    { title: "天空膠囊怎麼分組", note: "已訂 4 人座（16:30）＋2 人座（15:30），誰坐哪台還沒分", done: false },
     { title: "Busan Pass 買哪種", note: "建議 Big 5（₩65,000），下單前以 Klook 價格為準", done: false },
     { title: "12/30 剪頭髮要不要排", note: "只有林", done: false }
   ],
 
   // 要訂、要確認的事。deadline 用 YYYY-MM-DD，沒有就留空
   book: [
-    { title: "天空膠囊 12/31（2 台）", deadline: "2026-12-01", note: "官網 12/1（二）開賣，幾點還沒確認", done: false },
+    { title: "天空膠囊 12/31（2 台）", deadline: "2026-12-01", note: "Klook 已訂，青沙浦出發：15:30 2 人座、16:30 4 人座。前 24 小時可免費取消", done: true },
     { title: "醫美診所預約", deadline: "", note: "1/2 上午或 12/31 早上，越早約越好", done: false },
     { title: "煙火遊艇 1/2 晚上（5 人）", deadline: "", note: "訂 20:30 以後的場次", done: false },
     { title: "Busan Pass", deadline: "", note: "Klook 手機版", done: false },

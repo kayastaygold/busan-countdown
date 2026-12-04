@@ -5,7 +5,7 @@
 // ============================================================
 window.TRIP = {
   title: "釜山跨年 2026→2027",
-  updated: "2026-12-02",
+  updated: "2026-12-04",
 
   // 愛心按鈕用的 Firebase 設定（空白 = 不顯示愛心）
   firebase: { projectId: "busan-countdown", apiKey: "AIzaSyBLx2xd9LAudbNWqBOyjXE1-ZHiXt4-MOw" },
@@ -26,7 +26,7 @@ window.TRIP = {
   stays: [
     { nights: ["2026-12-29"], who: ["lin", "gao"], area: "廣安里", status: "已訂" },
     { nights: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], who: "all", area: "海雲台（海雲台站附近）", status: "已訂" },
-    { nights: ["2027-01-03", "2027-01-04"], who: ["lin", "gao"], area: "西面", status: "還沒訂" }
+    { nights: ["2027-01-03", "2027-01-04"], who: ["lin", "gao"], area: "西面", status: "已訂" }
   ],
 
   energy: { "🟢": "輕鬆", "🟡": "普通", "🔴": "很累" },
@@ -350,7 +350,7 @@ window.TRIP = {
     { title: "醫美診所預約", deadline: "", note: "1/2 上午或 12/31 早上，越早約越好", done: false },
     { title: "煙火遊艇 1/2 晚上（5 人）", deadline: "", note: "訂 20:30 以後的場次", done: false },
     { title: "Busan Pass", deadline: "", note: "Klook 手機版", done: false },
-    { title: "西面住宿 1/3–1/4（林、高）", deadline: "", note: "不急", done: false },
+    { title: "西面住宿 1/3–1/5（林、高）", deadline: "", note: "已訂", done: true },
     { title: "吳、S 的班機", deadline: "", note: "", result: "12/30 10:50 抵達、1/3 10:00 起飛", done: true },
     { title: "跟海雲台房東確認入住時間", deadline: "2026-12-20", note: "房東要求出發前確認", done: false },
     { title: "查今年廣安里跨年公告", deadline: "2026-12-15", note: "往年約 12/15 公布", done: false },

@@ -67,8 +67,8 @@ window.TRIP = {
         { time: "15:00", title: "天空膠囊 2 人座（青沙浦→尾浦）", spot: "blueline", note: "已訂。15:00–15:30 之間上車，遲到可能不能搭" },
         { time: "16:00", title: "天空膠囊 4 人座（青沙浦→尾浦）", spot: "blueline", note: "已訂。16:00–16:30 之間上車，現場要排隊" },
         { time: "17:20", title: "日落，從尾浦走回住處休息" },
-        { time: "晚上", title: "跨年夜餐廳／酒吧", tbd: true, note: "12 月中公告後再看能不能訂位" },
-        { time: "20:00", title: "廣安里跨年活動", spot: "countdown", note: "去年：22:40 演唱會、23:56 無人機、24:00 倒數。21:00 起 Wi-Fi 暫停，先下載離線地圖" },
+        { time: "21:00", title: "鰻魚晚餐", note: "餐廳待補。吃完走去廣安里" },
+        { time: "飯後", title: "廣安里跨年活動", spot: "countdown", note: "今年 23:50 開始，3,000 架無人機。21:00 起 Wi-Fi 暫停，先下載離線地圖" },
         { time: "00:10", title: "回海雲台", note: "走到民樂站搭車，避開廣安站人潮" }
       ]
     },
@@ -80,7 +80,7 @@ window.TRIP = {
         { time: "中午", title: "松島海上纜車", spot: "songdo", ticket: true },
         { time: "下午", title: "白淺灘文化村", spot: "huinnyeoul", note: "日落約 17:20，趁有陽光拍照" },
         { time: "傍晚", title: "Arte Museum", spot: "arte", ticket: true, note: "最晚 19:00 入場，建議 18:00 前到" },
-        { time: "晚上", title: "回海雲台吃晚餐" }
+        { time: "晚上", title: "烤肉晚餐", note: "餐廳待補" }
       ]
     },
     {
@@ -354,7 +354,7 @@ window.TRIP = {
     { title: "吳、S 的班機", deadline: "", note: "", result: "12/30 10:50 抵達、1/3 10:00 起飛", done: true },
     { title: "跟海雲台房東確認入住時間", deadline: "2026-12-20", note: "房東要求出發前確認", done: false },
     { title: "查今年廣安里跨年公告", deadline: "2026-12-15", note: "往年約 12/15 公布", done: false },
-    { title: "跨年看秀餐廳／酒吧訂位", deadline: "", note: "等 12 月中公告後再看", done: false },
+    { title: "12/31 鰻魚、1/1 烤肉訂位", deadline: "", note: "6 人。12/31 21:00 鰻魚，吃完走去廣安里", done: false },
     { title: "確認 Arte Museum 元旦營業時間", deadline: "", note: "", result: "官網寫全年無休，10:00–20:00，最晚 19:00 入場，不用預約", done: true },
     { title: "確認 Spa Land 年底營業時間", deadline: "", note: "", done: false },
     { title: "慶州包車（如果要去）", deadline: "", note: "旺季建議 11 月訂", done: false }

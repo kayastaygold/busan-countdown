@@ -178,6 +178,16 @@
     "beauty": bg(PK) + '<rect x="52" y="52" width="10" height="26" rx="4" fill="' + Y + '"/><circle cx="57" cy="34" r="24" fill="' + W + '"/><circle cx="57" cy="34" r="17" fill="' + SK + '"/>' +
       '<path d="M47 30q6-9 14-6" fill="none" stroke="' + W + '" stroke-width="3"/>' + spark(96, 20, 1.1, Y) + spark(18, 22, 0.8, W) + spark(98, 58, 0.7, W) + spark(20, 60, 0.6, Y),
 
+    // 鰻魚：盤子上的烤鰻魚
+    "eel": bg(Y) + '<ellipse cx="60" cy="50" rx="48" ry="20" fill="' + W + '"/>' +
+      '<path d="M22 48q10-14 20 0t20 0 20 0 18-2" fill="none" stroke="' + K + '" stroke-width="11" stroke-linecap="round"/>' +
+      '<path d="M22 48q10-14 20 0t20 0 20 0 18-2" fill="none" stroke="' + C + '" stroke-width="7" stroke-linecap="round"/>' +
+      spark(102, 16, 0.9, PK) + spark(16, 14, 0.8, PU),
+    // 烤肉：烤盤上的肉和蒸氣
+    "bbq": bg(PK) + '<path d="M40 20q-6-6 0-12M60 20q-6-6 0-12M80 20q-6-6 0-12" fill="none" stroke-width="2"/>' +
+      '<circle cx="60" cy="50" r="26" fill="' + N + '"/><path d="M38 50h44M60 28v44" stroke="' + W + '" stroke-width="1.2"/>' +
+      '<rect x="42" y="36" width="14" height="10" rx="2" fill="' + C + '"/><rect x="62" y="38" width="16" height="10" rx="2" fill="' + C + '"/><rect x="50" y="54" width="18" height="10" rx="2" fill="' + C + '"/>' +
+      '<rect x="-4" y="72" width="128" height="12" fill="' + Y + '"/>',
     // ---- 慶州 ----
     "gyeongju": bg(SK) + sun(20, 16, 8, C) + cloud(54, 8) + '<path d="M-6 70q30-56 60 0z" fill="' + G + '"/><path d="M38 70q26-40 52 0z" fill="' + G + '"/>' +
       '<path d="M88 70q0-22 5-34h12q5 12 5 34z" fill="' + W + '"/><rect x="91" y="30" width="16" height="6" fill="' + W + '"/><rect x="96" y="46" width="6" height="6" fill="' + K + '" stroke="none"/>' +

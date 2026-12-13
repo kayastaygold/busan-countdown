@@ -67,7 +67,7 @@ window.TRIP = {
         { time: "15:00", title: "天空膠囊 2 人座（青沙浦→尾浦）", spot: "blueline", note: "已訂。15:00–15:30 之間上車，遲到可能不能搭" },
         { time: "16:00", title: "天空膠囊 4 人座（青沙浦→尾浦）", spot: "blueline", note: "已訂。16:00–16:30 之間上車，現場要排隊" },
         { time: "17:20", title: "日落，從尾浦走回住處休息" },
-        { time: "21:00", title: "鰻魚晚餐（Jangdeok 鰻魚）", spot: "eel", note: "在民樂洞，吃完走去廣安里" },
+        { time: "21:00", title: "鰻魚晚餐（Jangdeok 鰻魚）", spot: "eel", note: "已訂，6 人。在民樂洞，吃完走去廣安里" },
         { time: "飯後", title: "廣安里跨年活動", spot: "countdown", note: "今年 23:50 開始，3,000 架無人機。21:00 起 Wi-Fi 暫停，先下載離線地圖" },
         { time: "00:10", title: "回海雲台", note: "走到民樂站搭車，避開廣安站人潮" }
       ]
@@ -80,7 +80,7 @@ window.TRIP = {
         { time: "中午", title: "松島海上纜車", spot: "songdo", ticket: true },
         { time: "下午", title: "白淺灘文化村", spot: "huinnyeoul", note: "日落約 17:20，趁有陽光拍照" },
         { time: "傍晚", title: "Arte Museum", spot: "arte", ticket: true, note: "最晚 19:00 入場，建議 18:00 前到" },
-        { time: "晚上", title: "烤肉晚餐（맛찬들 海雲台店）", spot: "bbq" }
+        { time: "晚上", title: "烤肉晚餐（맛찬들 海雲台店）", spot: "bbq", note: "已訂，6 人" }
       ]
     },
     {
@@ -169,11 +169,11 @@ window.TRIP = {
       short: "住處走路 10 分的海灘",
       desc: "釜山最有名的海灘，沙灘很長，後面就是整排高樓和飯店。冬天不能玩水，但傍晚散步、看海很舒服。晚上海灘和市場那條路會點亮光之祭的燈飾。",
       facts: ["冬天晚上有光之祭燈飾，今年日期還沒公布", "元旦可以看日出，約 07:31"] },
-    "bbq": { area: "haeundae", name: "맛찬들 王鹽烤肉 海雲台店", ko: "부산 해운대구 우동 544-19", tag: "맛찬들왕소금구이",
-      hours: "出發前在 Naver 確認", len: "1–1.5 小時", rain: true,
+    "bbq": { area: "haeundae", name: "맛찬들 王鹽烤肉 海雲台店", ko: "맛찬들왕소금구이 해운대점", tag: "맛찬들왕소금구이",
+      hours: "每天 11:30–23:00", len: "1–1.5 小時", rain: true,
       short: "元旦晚餐吃韓式烤肉",
-      desc: "海雲台的鹽烤豬肉連鎖店，在住處附近的佑洞。元旦逛完回海雲台吃。",
-      facts: ["1/1 晚餐，6 人", "地址：海雲台區佑洞 544-19", "元旦營業時間要先確認"],
+      desc: "海雲台的鹽烤豬肉連鎖店，離海雲台站 7 號出口約 330 公尺。元旦逛完回海雲台吃。",
+      facts: ["已訂：1/1 晚餐，6 人", "海雲台站 7 號出口走約 5 分", "地址：海雲台區佑洞 544-19"],
       links: [{ label: "Naver 店家頁", url: "https://naver.me/G5kVcT1n", icon: "pin" }] },
     "haeundae-market": { area: "haeundae", name: "海雲台傳統市場", ko: "해운대시장", tag: "해운대시장", tagZh: "海雲台市場",
       hours: "各店不同，大約中午到晚上", len: "1 小時", rain: false,
@@ -236,11 +236,11 @@ window.TRIP = {
       short: "邊吃生魚片邊看大橋",
       desc: "廣安里海灘東側的生魚片市場大樓。在一樓攤位挑好活魚和海鮮，付處理費後到樓上的餐廳坐著吃，窗邊座位可以看到廣安大橋。",
       facts: ["一樓挑海鮮，樓上代客料理", "在廣安里海灘東邊"] },
-    "eel": { area: "gwangan", name: "Jangdeok 鰻魚 廣安店", ko: "부산 수영구 민락동 110-17", tag: "광안리장어",
-      hours: "出發前在 Naver 確認", len: "1–1.5 小時", rain: true,
+    "eel": { area: "gwangan", name: "Jangdeok 鰻魚 廣安本店", ko: "장덕풍천장어 광안본점", tag: "장덕풍천장어",
+      hours: "12:00–23:00，22:00 最後點餐；平日 14:30–16:30 休息", len: "1–1.5 小時", rain: true,
       short: "跨年夜吃烤鰻魚，吃完走去海灘",
       desc: "在民樂洞，離廣安里海灘很近。12/31 21:00 吃完直接走去看跨年無人機秀。",
-      facts: ["12/31 21:00，6 人", "地址：水營區民樂洞 110-17", "跨年夜人多，記得先訂位"],
+      facts: ["已訂：12/31 21:00，6 人", "全年無休", "地址：水營區民樂洞 110-17"],
       links: [{ label: "Naver 店家頁", url: "https://naver.me/x4lxA881", icon: "pin" }] },
     "countdown": { area: "gwangan", name: "廣安里跨年無人機秀", ko: "광안리 카운트다운", tag: "광안리카운트다운", tagZh: "釜山跨年",
       hours: "12/31 晚上，午夜倒數", len: "一晚", rain: false,
@@ -366,7 +366,7 @@ window.TRIP = {
     { title: "吳、S 的班機", deadline: "", note: "", result: "12/30 10:50 抵達、1/3 10:00 起飛", done: true },
     { title: "跟海雲台房東確認入住時間", deadline: "2026-12-20", note: "房東要求出發前確認", done: false },
     { title: "查今年廣安里跨年公告", deadline: "2026-12-15", note: "往年約 12/15 公布", done: false },
-    { title: "12/31 鰻魚、1/1 烤肉訂位", deadline: "", note: "6 人。12/31 21:00 鰻魚，吃完走去廣安里", done: false },
+    { title: "12/31 鰻魚、1/1 烤肉訂位", deadline: "", note: "都用 Naver 訂好了，各 6 人", done: true },
     { title: "確認 Arte Museum 元旦營業時間", deadline: "", note: "", result: "官網寫全年無休，10:00–20:00，最晚 19:00 入場，不用預約", done: true },
     { title: "確認 Spa Land 年底營業時間", deadline: "", note: "", done: false },
     { title: "慶州包車（如果要去）", deadline: "", note: "旺季建議 11 月訂", done: false }

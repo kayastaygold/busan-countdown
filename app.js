@@ -483,7 +483,7 @@
     return h;
   }
 
-  // ---------- 醫美診所：精選 6＋備案 3，點小卡開詳細卡 ----------
+  // ---------- 醫美診所：9 家一起列，點小卡開詳細卡 ----------
   var CL = T.clinics || { items: [], areas: [], filters: [] };
   var CLINIC_ORDER = CL.items.map(function (c) { return c.id; });
   function clinic(id) { return CL.items.filter(function (c) { return c.id === id; })[0]; }
@@ -508,12 +508,8 @@
       return '<a href="#beauty/clinics' + (x[0] ? "/" + x[0] : "") + '" class="' + (x[0] === f ? "on" : "") + '">' + I(x[2]) + esc(x[1]) + "</a>";
     }).join("") + "</nav>";
     if (f === "d11" || f === "sun") h += '<p class="muted small">' + (f === "d11" ? "1/1 是國定假日，還沒有一家公告，這些是平常假日也有開的，一定要先私訊確認。" : "1/3 是週日，林、高、洪在西面。") + "</p>";
-    [["pick", "精選 6 家", "star"], ["backup", "備案", "dice"]].forEach(function (g) {
-      var list = CL.items.filter(function (c) { return c.tier === g[0] && clKeep(c, f); });
-      if (!list.length) return;
-      h += '<div class="areabr"><h2 class="areah" style="--tone:var(--' + (g[0] === "pick" ? "yellow" : "surface") + ')">' + I(g[2]) + g[1] + "</h2></div>" +
-        '<div class="tiles">' + list.map(clTile).join("") + "</div>";
-    });
+    var list = CL.items.filter(function (c) { return clKeep(c, f); });
+    if (list.length) h += '<div class="tiles">' + list.map(clTile).join("") + "</div>";
     if (!CL.items.some(function (c) { return clKeep(c, f); })) h += '<p class="muted center">沒有符合的，換個條件看看。</p>';
     h += '<p class="hint">點小卡看評價和原文連結，愛心可以直接按</p>';
     h += '<section class="card has-st beauty">' + H("warn", "先知道", "yellow") + "<ul>" + (CL.notes || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") +
@@ -532,18 +528,24 @@
       '<div class="sheet-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + '" style="--tone:var(--' + CL_TONE[c.area] + ')">' +
       '<button class="sheet-x" data-close aria-label="關閉">✕</button>' +
       '<div class="sheet-in' + (dir ? " " + dir : "") + '">' +
-      '<span class="sheet-area">' + I(ar[2]) + esc(ar[1]) + "</span>" + (c.tier === "backup" ? '<span class="sheet-area bk">備案</span>' : "") +
+      '<span class="sheet-area">' + I(ar[2]) + esc(ar[1]) + "</span>" +
       '<div class="cl-head"><h2>' + esc(c.name) + "</h2>" + clPrice(c) + "</div>" + '<p class="ko" lang="ko">' + esc(c.ko) + "</p>" +
       '<p class="sheet-short">' + esc(c.why) + "</p>" +
       '<div class="chips">' + c.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
       '<h3 class="cl-h good">' + I("heart") + "好評</h3>" + rows(c.good, "cl-rev good") +
       (c.bad.length ? '<h3 class="cl-h bad">' + I("warn") + "要注意</h3>" + rows(c.bad, "cl-rev bad") : '<p class="muted small">查不到具體負評（不代表沒有）。</p>') +
       '<p class="cl-where">' + I("pin") + "<span>" + esc(c.where) + "</span></p>" +
+      '<h3 class="cl-h">' + I("won") + "價目</h3>" +
+      (c.prices && c.prices.length ? '<ul class="cl-prices">' + c.prices.map(function (p) {
+        return "<li><span>" + esc(p[0]) + (p[2] ? "<small>" + esc(p[2]) + "</small>" : "") + "</span><b>" + esc(p[1]) + "</b></li>";
+      }).join("") + "</ul>" : '<p class="muted small">查不到公開價目，要私訊問' + (c.links && c.links.length ? "（官方帳號在下面）" : "") + "。</p>") +
       (c.priceNote ? '<p class="cl-note">' + I("won") + "<span>" + esc(c.priceNote) + "</span></p>" : "") +
       (c.hours ? '<div class="sheet-hours">' + I("clock") + "<div><b>營業時間</b><span>" + esc(c.hours) + "</span><small>網路上查的，年假時間出發前一定要私訊確認</small></div></div>" : "") +
       (c.book ? '<p class="cl-note">' + I("check") + "<span>預約：" + esc(c.book) + "</span></p>" : "") +
       likeBtn("clinic-" + id) +
-      '<div class="links"><a class="btn nv" href="' + naver(c.ko) + '" target="_blank" rel="noopener">' + I("pin") + "Naver 地圖</a></div></div>" +
+      '<div class="links"><a class="btn nv" href="' + naver(c.ko) + '" target="_blank" rel="noopener">' + I("pin") + "Naver 地圖</a>" + (c.links || []).map(function (l) {
+        return '<a class="btn" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + I(/threads/.test(l[1]) ? "q" : "ticket") + esc(l[0]) + "</a>";
+      }).join("") + "</div></div>" +
       '<nav class="sheet-nav">' +
       (prev ? '<a href="#clinic/' + prev + '" data-go="' + prev + '" aria-label="上一家">' + I("prev") + "</a>" : "<span></span>") +
       "<b>" + (i + 1) + " / " + CLINIC_ORDER.length + "</b>" +

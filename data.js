@@ -68,7 +68,7 @@ window.TRIP = {
         { time: "16:00", title: "天空膠囊 4 人座（青沙浦→尾浦）", spot: "blueline", note: "已訂。16:00–16:30 之間上車，現場要排隊" },
         { time: "17:20", title: "日落，從尾浦走回住處休息" },
         { time: "21:00", title: "鰻魚晚餐（Jangdeok 鰻魚）", spot: "eel", note: "已訂，6 人。在民樂洞，吃完走去廣安里" },
-        { time: "飯後", title: "廣安里跨年活動", spot: "countdown", note: "今年 23:50 開始，3,000 架無人機。21:00 起 Wi-Fi 暫停，先下載離線地圖" },
+        { time: "23:50", title: "廣安里跨年無人機秀", spot: "countdown", note: "23:50 開始，3,000 架無人機＋雷射，24:00 倒數。吃完飯就走過去卡位。21:00 起 Wi-Fi 暫停，先下載離線地圖" },
         { time: "00:10", title: "回海雲台", note: "走到民樂站搭車，避開廣安站人潮" }
       ]
     },
@@ -243,11 +243,11 @@ window.TRIP = {
       facts: ["已訂：12/31 21:00，6 人", "全年無休", "地址：水營區民樂洞 110-17"],
       links: [{ label: "Naver 店家頁", url: "https://naver.me/x4lxA881", icon: "pin" }] },
     "countdown": { area: "gwangan", name: "廣安里跨年無人機秀", ko: "광안리 카운트다운", tag: "광안리카운트다운", tagZh: "釜山跨年",
-      hours: "12/31 晚上，午夜倒數", len: "一晚", rain: false,
+      hours: "12/31（四）23:50 開始", len: "一晚", rain: false,
       photo: {"src": "photos/countdown.jpg", "by": "網路圖片"},
       short: "釜山最大的跨年活動，免費",
       desc: "每年 12/31 晚上在廣安里海灘舉行。無人機在大橋前排出倒數時鐘和新年圖案，搭配大橋的燈光秀。人非常多，要提早到，結束後散場也要花不少時間。",
-      facts: ["去年 2,500 架無人機排成時鐘倒數", "現場約 7 萬人", "今年公告約 12 月中出來", "沒有煙火，天氣差可能取消"] },
+      facts: ["今年 23:50 開始，3,000 架無人機＋雷射", "演唱會、交通管制、地鐵延長還沒公布", "現場約 7 萬人，提早到", "沒有煙火，天氣差可能取消"] },
 
     "yonggungsa": { area: "gijang", name: "海東龍宮寺", ko: "해동용궁사", tag: "해동용궁사", tagZh: "海東龍宮寺",
       hours: "04:30–20:30，全年開放", len: "1–2 小時", rain: false,
@@ -365,7 +365,7 @@ window.TRIP = {
     { title: "西面住宿 1/3–1/5（林、高）", deadline: "", note: "已訂", done: true },
     { title: "吳、S 的班機", deadline: "", note: "", result: "12/30 10:50 抵達、1/3 10:00 起飛", done: true },
     { title: "跟海雲台房東確認入住時間", deadline: "2026-12-20", note: "房東要求出發前確認", done: false },
-    { title: "查今年廣安里跨年公告", deadline: "2026-12-15", note: "往年約 12/15 公布", done: false },
+    { title: "查今年廣安里跨年公告", deadline: "2026-12-15", note: "", result: "12/31 23:50 開始，3,000 架無人機＋雷射。演唱會、交通管制還沒公布", done: true },
     { title: "12/31 鰻魚、1/1 烤肉訂位", deadline: "", note: "都用 Naver 訂好了，各 6 人", done: true },
     { title: "確認 Arte Museum 元旦營業時間", deadline: "", note: "", result: "官網寫全年無休，10:00–20:00，最晚 19:00 入場，不用預約", done: true },
     { title: "確認 Spa Land 年底營業時間", deadline: "", note: "", done: false },

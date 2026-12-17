@@ -445,7 +445,7 @@
   function beautyView(mode, parts) {
     var b = T.beauty, sel = mode === "pick" ? parts.slice(2, 5) : [], step = sel.length, all = mode === "all", cl = mode === "clinics";
     var h = '<nav class="seg three"><a href="#beauty" class="' + (all || cl ? "" : "on") + '">' + I("dice") + '一步步選</a><a href="#beauty/all" class="' + (all ? "on" : "") + '">' + I("star") + '全部療程</a><a href="#beauty/clinics" class="' + (cl ? "on" : "") + '">' + I("pin") + "找診所</a></nav>";
-    if (cl) return h + clinicsView(parts[2] || "ok", parts[3] || "all");
+    if (cl) return h + clinicsView(parts[2] || "");
 
     if (all) {
       h += '<section class="card has-st">' + H("sparkle", "全部療程比較", "lilac") + '<div class="bscroll"><table class="btbl"><thead><tr><th>療程</th><th>台灣叫法</th><th>韓國叫法</th><th>台灣價</th><th>韓國價</th><th>發數／CC</th></tr></thead><tbody>' +
@@ -483,52 +483,72 @@
     return h;
   }
 
-  // ---------- 醫美診所：依評價、區域篩選 ----------
-  function clinicsView(v, area) {
-    var C = T.clinics; if (!C) return "";
-    var items = C.items.filter(function (c) { return c.verdict === v && (area === "all" || c.area === area); });
-    var order = C.areas.map(function (a) { return a[0]; });
-    items.sort(function (a, b) { return order.indexOf(a.area) - order.indexOf(b.area); });
-    function aname(id) { var a = C.areas.filter(function (x) { return x[0] === id; })[0]; return a ? a[1] : id; }
-    function count(vv, aa) { return C.items.filter(function (c) { return c.verdict === vv && (aa === "all" || c.area === aa); }).length; }
-    var h = '<nav class="pills small cl-v">' + [["ok", "可參考", "yellow"], ["mix", "評價兩極", "sky"], ["no", "負評多", "coral"]].map(function (x) {
-      return '<a href="#beauty/clinics/' + x[0] + "/" + area + '" class="' + (v === x[0] ? "on" : "") + '" style="--tone:var(--' + x[2] + ')">' + x[1] + " " + count(x[0], area) + "</a>";
+  // ---------- 醫美診所：精選 6＋備案 3，點小卡開詳細卡 ----------
+  var CL = T.clinics || { items: [], areas: [], filters: [] };
+  var CLINIC_ORDER = CL.items.map(function (c) { return c.id; });
+  function clinic(id) { return CL.items.filter(function (c) { return c.id === id; })[0]; }
+  function clArea(id) { var a = CL.areas.filter(function (x) { return x[0] === id; })[0]; return a || [id, id, "pin"]; }
+  var CL_TONE = { haeundae: "a-haeundae", seomyeon: "a-seomyeon", daeyeon: "a-gwangan", nampo: "a-nampo" };
+  function clPrice(c) {
+    return c.price ? '<span class="cl-price" title="釜山醫美裡的相對價位">' + "$$$".slice(0, c.price) + "<i>" + "$$$".slice(c.price) + "</i></span>"
+      : '<span class="cl-price none" title="查不到公開價">$?</span>';
+  }
+  function clKeep(c, f) { return !f || (f === "near" ? c.area === "haeundae" : !!c[f]); }
+  function clTile(c) {
+    var ar = clArea(c.area);
+    return '<div class="tile cl-tile" style="--tone:var(--' + CL_TONE[c.area] + ')">' +
+      '<a class="tile-link" href="#clinic/' + c.id + '"><span class="cl-top">' + I(ar[2]) + "<b>" + esc(ar[1]) + "</b>" + clPrice(c) + "</span>" +
+      '<span class="tile-name">' + esc(c.name) + "</span>" +
+      '<span class="cl-tags">' + c.tags.slice(0, 2).map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</span></a>" +
+      '<div class="tile-foot"><span class="tile-sub">' + (c.good.length) + " 好評" + (c.bad.length ? "・" + c.bad.length + " 注意" : "") + "</span>" + likeBtn("clinic-" + c.id) + "</div></div>";
+  }
+  function clinicsView(f) {
+    f = CL.filters.some(function (x) { return x[0] === f; }) ? f : "";
+    var h = '<nav class="pills small cl-f">' + CL.filters.map(function (x) {
+      return '<a href="#beauty/clinics' + (x[0] ? "/" + x[0] : "") + '" class="' + (x[0] === f ? "on" : "") + '">' + I(x[2]) + esc(x[1]) + "</a>";
     }).join("") + "</nav>";
-    h += '<nav class="pills small cl-a">' + [["all", "全部區域"]].concat(C.areas).map(function (x) {
-      var n = count(v, x[0]); if (!n && x[0] !== "all") return "";
-      return '<a href="#beauty/clinics/' + v + "/" + x[0] + '" class="' + (area === x[0] ? "on" : "") + '">' + x[1] + "</a>";
-    }).join("") + "</nav>";
-    if (v !== "no") {
-      h += v === "mix" ? '<p class="muted small">原本筆記列不推薦，但後來的貼文和在地人推薦名單有推的。優缺點都列出來，自己判斷。</p>' : '<p class="muted small">住處在海雲台站，海雲台・Centum 最近；西面地鐵約 30 分；南浦約 50 分。1/2 是週六，卡片上有寫週六開到幾點。</p>';
-      h += items.map(function (c) {
-        var q = c.ko || c.name + " 부산";
-        return '<section class="card clinic" style="--tone:var(--a-' + ({ haeundae: "haeundae", seomyeon: "seomyeon", nampo: "nampo" }[c.area] || "gijang") + ')">' +
-          '<div class="cl-head"><h3>' + esc(c.name) + "</h3>" + (c.price ? '<span class="cl-price" title="價格印象">' + "$$$".slice(0, c.price) + '<i>' + "$$$".slice(c.price) + "</i></span>" : "") + "</div>" +
-          (c.ko ? '<p class="ko" lang="ko">' + esc(c.ko) + "</p>" : "") +
-          '<p class="cl-where">' + I("pin") + "<span><b>" + esc(aname(c.area)) + "</b>" + (c.where ? "・" + esc(c.where) : "") + "</span></p>" +
-          (c.tags && c.tags.length ? '<div class="chips">' + c.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "") +
-          (c.pros.length ? '<ul class="cl-pros">' + c.pros.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
-          (c.cons.length ? '<ul class="cl-cons">' + c.cons.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
-          (c.priceNote ? '<p class="cl-note">' + I("won") + "<span>" + esc(c.priceNote) + "</span></p>" : "") +
-          (c.hours || c.sat ? '<p class="cl-note">' + I("clock") + "<span>" + (c.hours ? esc(c.hours) : "") + (c.sat ? (c.hours ? "；" : "") + "<b>週六 " + esc(c.sat) + "</b>" : "") + "，週日休</span></p>" : "") +
-          '<div class="links"><a class="btn nv" href="' + naver(q) + '" target="_blank" rel="noopener">' + I("pin") + "Naver 地圖</a></div></section>";
-      }).join("");
-    } else {
-      h += '<p class="muted small">Threads、Dcard 上負評比較多的，先避開。都是網友說法，不一定每個人都遇到。</p>' +
-        '<section class="card"><ul class="cl-no">' + items.map(function (c) {
-          return "<li><b>" + esc(c.name) + "</b><span>" + esc(aname(c.area)) + "</span><p>" + esc(c.why) + "</p></li>";
-        }).join("") + "</ul></section>";
-    }
-    if (!items.length) h += '<p class="muted center">這一區沒有，換個區域看看。</p>';
-    h += '<section class="card has-st beauty">' + H("warn", "先知道", "yellow") + "<ul>" +
-      "<li>評價整理自 Threads 上的網友心得和旅遊網站，不是我們自己去過的結果。</li>" +
-      "<li>$ 是網路上的價格印象，實際以診所報價為準，諮詢時先講預算上限。</li>" +
-      "<li>旅遊網站的推薦有些是合作文，看的時候打個折。</li>" +
-      "<li>多數週日休，1/1 元旦也大多休。熱門診所建議提前 1～2 週約。</li></ul>" +
-      '<p class="muted small">資料來源：林整理的 Threads 筆記、' + C.source.map(function (l) {
-        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
-      }).join("、") + "</p></section>";
+    if (f === "d11" || f === "sun") h += '<p class="muted small">' + (f === "d11" ? "1/1 是國定假日，還沒有一家公告，這些是平常假日也有開的，一定要先私訊確認。" : "1/3 是週日，林、高、洪在西面。") + "</p>";
+    [["pick", "精選 6 家", "star"], ["backup", "備案", "dice"]].forEach(function (g) {
+      var list = CL.items.filter(function (c) { return c.tier === g[0] && clKeep(c, f); });
+      if (!list.length) return;
+      h += '<div class="areabr"><h2 class="areah" style="--tone:var(--' + (g[0] === "pick" ? "yellow" : "surface") + ')">' + I(g[2]) + g[1] + "</h2></div>" +
+        '<div class="tiles">' + list.map(clTile).join("") + "</div>";
+    });
+    if (!CL.items.some(function (c) { return clKeep(c, f); })) h += '<p class="muted center">沒有符合的，換個條件看看。</p>';
+    h += '<p class="hint">點小卡看評價和原文連結，愛心可以直接按</p>';
+    h += '<section class="card has-st beauty">' + H("warn", "先知道", "yellow") + "<ul>" + (CL.notes || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") +
+      '<li>$ 是釜山醫美裡的相對價位，$? 是查不到公開價。</li></ul></section>';
     return h;
+  }
+  function clinicSheetHtml(id, dir) {
+    var c = clinic(id), i = CLINIC_ORDER.indexOf(id), ar = clArea(c.area);
+    var prev = CLINIC_ORDER[i - 1], next = CLINIC_ORDER[i + 1];
+    function rows(list, cls) {
+      return '<ul class="' + cls + '">' + list.map(function (g) {
+        return "<li><span>" + esc(g[0]) + '</span><a href="' + esc(g[1]) + '" target="_blank" rel="noopener">看原文</a></li>';
+      }).join("") + "</ul>";
+    }
+    return '<div class="sheet-bg" data-close></div>' +
+      '<div class="sheet-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + '" style="--tone:var(--' + CL_TONE[c.area] + ')">' +
+      '<button class="sheet-x" data-close aria-label="關閉">✕</button>' +
+      '<div class="sheet-in' + (dir ? " " + dir : "") + '">' +
+      '<span class="sheet-area">' + I(ar[2]) + esc(ar[1]) + "</span>" + (c.tier === "backup" ? '<span class="sheet-area bk">備案</span>' : "") +
+      '<div class="cl-head"><h2>' + esc(c.name) + "</h2>" + clPrice(c) + "</div>" + '<p class="ko" lang="ko">' + esc(c.ko) + "</p>" +
+      '<p class="sheet-short">' + esc(c.why) + "</p>" +
+      '<div class="chips">' + c.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
+      '<h3 class="cl-h good">' + I("heart") + "好評</h3>" + rows(c.good, "cl-rev good") +
+      (c.bad.length ? '<h3 class="cl-h bad">' + I("warn") + "要注意</h3>" + rows(c.bad, "cl-rev bad") : '<p class="muted small">查不到具體負評（不代表沒有）。</p>') +
+      '<p class="cl-where">' + I("pin") + "<span>" + esc(c.where) + "</span></p>" +
+      (c.priceNote ? '<p class="cl-note">' + I("won") + "<span>" + esc(c.priceNote) + "</span></p>" : "") +
+      (c.hours ? '<div class="sheet-hours">' + I("clock") + "<div><b>營業時間</b><span>" + esc(c.hours) + "</span><small>網路上查的，年假時間出發前一定要私訊確認</small></div></div>" : "") +
+      (c.book ? '<p class="cl-note">' + I("check") + "<span>預約：" + esc(c.book) + "</span></p>" : "") +
+      likeBtn("clinic-" + id) +
+      '<div class="links"><a class="btn nv" href="' + naver(c.ko) + '" target="_blank" rel="noopener">' + I("pin") + "Naver 地圖</a></div></div>" +
+      '<nav class="sheet-nav">' +
+      (prev ? '<a href="#clinic/' + prev + '" data-go="' + prev + '" aria-label="上一家">' + I("prev") + "</a>" : "<span></span>") +
+      "<b>" + (i + 1) + " / " + CLINIC_ORDER.length + "</b>" +
+      (next ? '<a href="#clinic/' + next + '" data-go="' + next + '" aria-label="下一家">' + I("next") + "</a>" : "<span></span>") +
+      "</nav></div>";
   }
 
   // ---------- 路由＋切頁動畫 ----------
@@ -551,7 +571,13 @@
     if (parts[0] === "spot" && T.spots[parts[1]]) {
       if (pageHash === null) render("spots");           // 直接開景點連結：底下先放景點頁
       else if (sheetId === null) sheetPushed = true;
-      openSheet(parts[1]);
+      openSheet(parts[1], "spot");
+      return;
+    }
+    if (parts[0] === "clinic" && clinic(parts[1])) {
+      if (pageHash === null) render("beauty/clinics");  // 直接開診所連結：底下先放診所頁
+      else if (sheetId === null) sheetPushed = true;
+      openSheet(parts[1], "clinic");
       return;
     }
     if (sheetId !== null) { hideSheet(); if (hash === pageHash) return; }   // 關掉卡片，底下那頁不用重畫
@@ -591,10 +617,14 @@
     prevTab = tab; pageHash = hash;
   }
 
-  function openSheet(id) {
-    var i = SPOT_ORDER.indexOf(id), old = sheetId === null ? -1 : SPOT_ORDER.indexOf(sheetId);
+  var sheetKind = "spot";
+  function sheetOrder() { return sheetKind === "clinic" ? CLINIC_ORDER : SPOT_ORDER; }
+  function openSheet(id, kind) {
+    if (kind !== sheetKind && sheetId !== null) sheetId = null;
+    sheetKind = kind || "spot";
+    var O = sheetOrder(), i = O.indexOf(id), old = sheetId === null ? -1 : O.indexOf(sheetId);
     var dir = old < 0 || old === i ? "" : i > old ? "in-next" : "in-prev";
-    sheetEl.innerHTML = sheetHtml(id, dir);
+    sheetEl.innerHTML = sheetKind === "clinic" ? clinicSheetHtml(id, dir) : sheetHtml(id, dir);
     sheetEl.className = old < 0 ? "opening" : "";
     sheetEl.hidden = false;
     document.documentElement.classList.add("sheet-open");
@@ -608,11 +638,11 @@
   }
   function closeSheet() {
     if (sheetId === null) return;
-    if (sheetPushed) history.back(); else location.replace("#" + (pageHash || "spots"));
+    if (sheetPushed) history.back(); else location.replace("#" + (pageHash || (sheetKind === "clinic" ? "beauty/clinics" : "spots")));
   }
   function goSpot(step) {
-    var next = SPOT_ORDER[SPOT_ORDER.indexOf(sheetId) + step];
-    if (next) { location.replace("#spot/" + next); return; }
+    var O = sheetOrder(), next = O[O.indexOf(sheetId) + step];
+    if (next) { location.replace("#" + sheetKind + "/" + next); return; }
     var card = sheetEl.querySelector(".sheet-in"); if (!card) return;
     card.classList.remove("shake", "in-next", "in-prev"); void card.offsetWidth; card.classList.add("shake");
     buzz(30);
@@ -620,7 +650,7 @@
   sheetEl.addEventListener("click", function (e) {
     if (e.target.closest("[data-close]")) { e.preventDefault(); closeSheet(); return; }
     var go = e.target.closest("[data-go]");
-    if (go) { e.preventDefault(); location.replace("#spot/" + go.dataset.go); }
+    if (go) { e.preventDefault(); location.replace("#" + sheetKind + "/" + go.dataset.go); }
   });
   document.addEventListener("keydown", function (e) {
     if (sheetId === null) return;
@@ -644,7 +674,7 @@
   function paintRank() {
     var el = document.getElementById("rank"); if (!el) return;
     if (!LIKES.isLoaded()) { el.innerHTML = '<p class="muted small">載入中…</p>'; return; }
-    var r = LIKES.ranking().slice(0, 8);
+    var r = LIKES.ranking().filter(function (x) { return T.spots[x.spot]; }).slice(0, 8);
     el.innerHTML = r.length ? '<ol class="rank">' + r.map(function (x) {
       return '<li><a href="#spot/' + x.spot + '">' + esc(T.spots[x.spot].name) + "</a> " + dots(x.who) + "</li>";
     }).join("") + "</ol>" : '<p class="muted small">還沒有人按愛心。</p>';

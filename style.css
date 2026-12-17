@@ -446,3 +446,30 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .cl-no b { font-size: 15px; }
 .cl-no span { font-size: 12px; color: var(--text-2); align-self: center; }
 .cl-no p { grid-column: 1 / -1; margin: 2px 0 0; font-size: 13.5px; color: var(--text-2); }
+
+/* ---------- 醫美診所小卡＋詳細卡（2026-12 改版） ---------- */
+.cl-f { margin-bottom: 8px; }
+.cl-tile .tile-link { padding: 0 0 4px; }
+.cl-top { display: flex; align-items: center; gap: 5px; padding: 7px 8px 7px 9px; background: var(--tone); border-bottom: var(--bw) solid var(--ink); font-size: 12.5px; }
+.cl-top .ic { width: 17px; height: 17px; flex: none; }
+.cl-top b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-top .cl-price { font-size: 13px; padding: 0 6px; background: #fff; }
+.cl-tile .tile-name { font-size: 15.5px; padding-top: 8px; }
+.cl-tags { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px 0; }
+.cl-tags i { font-style: normal; font-size: 11.5px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 7px; background: #fff; line-height: 1.6; }
+.cl-tile .tile-sub { background: #fff; }
+.cl-price.none { opacity: .6; }
+.sheet-area.bk { margin-left: 6px; background: var(--surface); }
+.sheet-card .cl-head { margin-top: 6px; align-items: center; }
+.sheet-card .cl-head h2 { margin: 0; }
+.cl-h { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 900; margin: 14px 0 4px; }
+.cl-h .ic { width: 18px; height: 18px; }
+.cl-h.good .ic { --ic: var(--hot); }
+.cl-h.bad .ic { --ic: var(--yellow); }
+.cl-rev { list-style: none; margin: 0; padding: 0; }
+.cl-rev li { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1.5px dashed rgba(22, 19, 15, .18); font-size: 14.5px; line-height: 1.45; }
+.cl-rev li:last-child { border-bottom: 0; }
+.cl-rev a { flex: none; font-size: 12.5px; font-weight: 800; color: var(--ink); background: var(--tone, var(--yellow)); border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 9px; box-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
+.cl-rev.bad a { background: #fff; }
+.cl-rev a:active { transform: translate(2px, 2px); box-shadow: none; }
+.sheet-card .cl-where { margin-top: 14px; }

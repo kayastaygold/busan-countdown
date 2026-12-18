@@ -532,3 +532,11 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .sc-toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
 .sc-toast button { font: inherit; font-weight: 900; color: var(--ink); background: var(--yellow); border: 2px solid #fff; border-radius: 999px; padding: 3px 13px; cursor: pointer; }
 .sc-toast span:only-child { padding-right: 8px; }
+.sc-panel { max-width: 420px; max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; }
+.sc-panel .sc-h { display: flex; align-items: center; gap: 6px; text-align: left; margin-top: 14px; }
+.sc-tot { font-family: var(--font-display); font-weight: 400; font-size: 14px; background: var(--c, var(--yellow)); border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; }
+.sc-scroll { text-align: left; max-height: 38vh; overflow-y: auto; overscroll-behavior: contain; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin: 6px 0 4px; }
+.sc-scroll > .muted { padding: 10px 0; text-align: center; }
+.sc-all .sc-scroll { max-height: 62vh; border-top: 0; }
+.sc-all h2 small { font-size: 14px; color: var(--text-2); font-weight: 700; }
+.sc-scroll .sc-when { min-width: 58px; font-size: 12px; }

@@ -9,7 +9,7 @@
   var root = "projects/" + cfg.projectId + "/databases/(default)/documents";
   var api = "https://firestore.googleapis.com/v1/" + root;
   var PTS = [-3, -2, -1, 1, 2, 3];
-  var recs = [], loaded = false, open = true, metaAt, seen = {}, flash = {}, asking = null, showAll = false;
+  var recs = [], loaded = false, open = true, metaAt, seen = {}, flash = {}, asking = null, SHOW = 5;
   var draft = null;   // 面板：{ to, pts }
 
   function esc(s) {
@@ -133,13 +133,17 @@
         (f ? '<i class="sc-fx">' + (f === "up" ? "▲" : "▼") + "</i>" : "") + "</button>";
     }).join("") + "</div>";
     if (!open) h += '<p class="muted small sc-off">記分板還沒開通，設定好就能用。</p>';
-    else h += '<p class="muted small sc-hint">點一個人就能加分或扣分' + (me() ? "，紀錄人：<b>" + esc(nm(me())) + "</b>" : "") + "</p>";
+    else h += '<p class="muted small sc-hint">點一個人可以加減分、看他的紀錄' + (me() ? "，紀錄人：<b>" + esc(nm(me())) + "</b>" : "") + "</p>";
 
-    var list = showAll ? recs : recs.slice(0, 12);
     h += '<h3 class="sc-h">事件紀錄</h3>';
     if (!loaded) h += '<p class="muted small">載入中…</p>';
     else if (!recs.length) h += '<p class="muted small">還沒有紀錄。第一分給誰？</p>';
-    else h += '<ul class="sc-log">' + list.map(function (r) {
+    else h += logHtml(recs.slice(0, SHOW));
+    if (recs.length > SHOW) h += '<button class="more sc-more" data-scmore>看全部 ' + recs.length + " 筆 →</button>";
+    return h;
+  }
+  function logHtml(list) {
+    return '<ul class="sc-log">' + list.map(function (r) {
       var ask = asking === r.id;
       return '<li class="' + (seen[r.id] === "new" ? "new" : "") + (ask ? " ask" : "") + '">' +
         '<span class="sc-when">' + when(r.at) + "</span>" + dot(r.to) +
@@ -148,10 +152,20 @@
         (ask ? '<span class="sc-ask"><button class="sc-yes" data-scyes="' + r.id + '">刪除</button><button class="sc-no" data-scno>取消</button></span>'
              : '<button class="sc-del" data-scdel="' + r.id + '" aria-label="刪掉這筆">✕</button>') + "</li>";
     }).join("") + "</ul>";
-    if (recs.length > 12) h += '<button class="more sc-more" data-scmore>' + (showAll ? "收起來" : "看全部 " + recs.length + " 筆 →") + "</button>";
-    return h;
+  }
+  // 視窗裡的紀錄：全部，或某一個人的
+  function subLog(to) {
+    var list = to ? recs.filter(function (r) { return r.to === to; }) : recs;
+    if (!list.length) return '<p class="muted small">' + (to ? "還沒有人給" + esc(nm(to)) + "加減分。" : "還沒有紀錄。") + "</p>";
+    return logHtml(list);
+  }
+  function paintSubs() {
+    document.querySelectorAll("[data-sclog]").forEach(function (el) { el.innerHTML = subLog(el.dataset.sclog); });
+    document.querySelectorAll("[data-sctotal]").forEach(function (el) { var v = totals()[el.dataset.sctotal]; el.textContent = sign(v); });
+    var n = document.querySelector("[data-scn]"); if (n) n.textContent = recs.length;
   }
   function paint() {
+    paintSubs();
     var el = box(); if (!el) return;
     el.innerHTML = html();
     flash = {}; Object.keys(seen).forEach(function (k) { seen[k] = 1; });
@@ -167,7 +181,9 @@
       '<form data-scform><input name="why" maxlength="40" placeholder="為什麼？" autocomplete="off" enterkeyhint="done" value="' + esc(draft.why || "") + '">' +
       '<button class="btn sc-go"' + (draft.pts ? "" : " disabled") + ">記下來</button></form>" +
       '<p class="muted small">紀錄人：' + esc(nm(w)) + ' <a href="#" data-scwho>換人</a></p>' +
-      '<button class="picker-x" data-scx>取消</button></div>';
+      '<h3 class="sc-h">' + esc(p.name) + ' 的紀錄 <b class="sc-tot" data-sctotal="' + p.id + '">' + sign(totals()[p.id]) + "</b></h3>" +
+      '<div class="sc-scroll" data-sclog="' + p.id + '">' + subLog(p.id) + "</div>" +
+      '<button class="picker-x" data-scx>關閉</button></div>';
   }
   var panel = null;
   function openPanel(to) {
@@ -176,6 +192,13 @@
     draft = { to: to, pts: 0, why: "" };
     panel = document.createElement("div"); panel.className = "picker sc-modal";
     panel.innerHTML = panelHtml();
+    document.body.appendChild(panel);
+  }
+  function openAll() {
+    closePanel();
+    panel = document.createElement("div"); panel.className = "picker sc-modal";
+    panel.innerHTML = '<div class="picker-card sc-panel sc-all"><h2>事件紀錄 <small><span data-scn>' + recs.length + "</span> 筆</small></h2>" +
+      '<div class="sc-scroll" data-sclog="">' + subLog("") + '</div><button class="picker-x" data-scx>關閉</button></div>';
     document.body.appendChild(panel);
   }
   function closePanel() { if (panel && panel.parentNode) panel.parentNode.removeChild(panel); panel = null; draft = null; }
@@ -202,8 +225,9 @@
     if ((t = e.target.closest("[data-scdel]"))) { asking = t.dataset.scdel; paint(); return; }
     if (e.target.closest("[data-scno]")) { asking = null; paint(); return; }
     if ((t = e.target.closest("[data-scyes]"))) { asking = null; del(t.dataset.scyes); return; }
-    if (e.target.closest("[data-scmore]")) { showAll = !showAll; paint(); return; }
+    if (e.target.closest("[data-scmore]")) { openAll(); return; }
     if (!panel || !panel.contains(e.target) && e.target !== panel) return;
+    if (!draft) { if (e.target.closest("[data-scx]") || e.target === panel) closePanel(); return; }
     if ((t = e.target.closest("[data-scpt]"))) { draft.pts = +t.dataset.scpt; buzz(8); repaintPanel(); var i = panel.querySelector("input"); if (i && !i.value) i.focus(); return; }
     if (e.target.closest("[data-scwho]")) { e.preventDefault(); var d = draft; closePanel(); L.pick(function () { openPanel(d.to); }); return; }
     if (e.target.closest("[data-scx]") || e.target === panel) closePanel();

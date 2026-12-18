@@ -7,6 +7,7 @@
 - 版面和動畫在 `style.css`，圖示在 `icons.js`，景點小圖在 `art.js`（都是自己畫的 SVG）
 - 景點文字在 `data.js` 的 `spots`：`short` 一句話、`facts` 幾個重點
 - 愛心按鈕在 `likes.js`，資料存在 Firebase Firestore
+- 總覽的加分扣分表在 `scores.js`，每筆紀錄存在 Firestore 的 `scores`，總分是紀錄加總
 - 純靜態網頁，不需要建置
 
 英文和數字用的字體是 [Anton](https://github.com/googlefonts/AntonFont)（SIL Open Font License 1.1），檔案在 `fonts/`。
@@ -45,3 +46,52 @@ match /packing/{who} {
 ```
 
 規則還沒加之前，清單會先存在各自的手機上，加好之後下次打勾會自動上傳。
+
+## 加分扣分表（Firebase 規則）
+
+每筆紀錄存在 `scores/{id}`（給誰 `to`、誰記的 `by`、分數 `pts` 只能是 ±1～±3、理由 `why` 最多 40 字、時間 `at`）。任何人都能新增和刪除，紀錄不能修改。每次新增或刪除會一起更新 `meta/scores` 的時間，打開總覽的手機每 4 秒看一下這一筆，有變才重新讀全部紀錄，所以大家幾秒內就會看到。
+
+完整規則（愛心、行李清單、加分扣分表），在 Firebase 後台 Firestore 的「規則」整段換成這個：
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /likes/{id} {
+      allow read: if true;
+      allow delete: if id.matches('^[a-z0-9-]+__(lin|gao|hong|luo|wu|s)$');
+      allow create, update: if id.matches('^[a-z0-9-]+__(lin|gao|hong|luo|wu|s)$')
+        && request.resource.data.keys().hasOnly(['spot', 'who', 'at'])
+        && id == request.resource.data.spot + '__' + request.resource.data.who;
+    }
+    match /packing/{who} {
+      allow read: if true;
+      allow create, update: if who in ['lin', 'gao', 'hong', 'luo', 'wu', 's']
+        && request.resource.data.keys().hasOnly(['done', 'extra', 'at'])
+        && request.resource.data.done is list && request.resource.data.done.size() <= 80
+        && request.resource.data.extra is list && request.resource.data.extra.size() <= 30
+        && request.resource.data.at is timestamp;
+    }
+    match /scores/{id} {
+      allow read: if true;
+      allow delete: if id.matches('^[a-z0-9]{6,24}$');
+      allow create: if id.matches('^[a-z0-9]{6,24}$')
+        && request.resource.data.keys().hasOnly(['to', 'by', 'pts', 'why', 'at'])
+        && request.resource.data.to in ['lin', 'gao', 'hong', 'luo', 'wu', 's']
+        && request.resource.data.by in ['lin', 'gao', 'hong', 'luo', 'wu', 's']
+        && request.resource.data.pts in [-3, -2, -1, 1, 2, 3]
+        && request.resource.data.why is string
+        && request.resource.data.why.size() > 0 && request.resource.data.why.size() <= 40
+        && request.resource.data.at is timestamp;
+    }
+    match /meta/{doc} {
+      allow read: if true;
+      allow create, update: if doc == 'scores'
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time;
+    }
+  }
+}
+```
+
+規則還沒換之前，總覽會顯示「記分板還沒開通」，不能加分。

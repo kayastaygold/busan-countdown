@@ -102,6 +102,11 @@
     h += '<section class="card has-st">' + H("people", "誰哪天在", "pink") + presence() +
       '<p class="muted small">橫條上的時間是班機抵達和起飛時間（韓國時間，比台灣快 1 小時）。</p></section>';
 
+    if (window.SCORES && SCORES.enabled) {
+      h += '<section class="card has-st">' + H("star", "加分扣分表", "purple") + '<div id="scorebox"></div></section>';
+      setTimeout(SCORES.show, 0);
+    }
+
     if (window.LIKES && LIKES.enabled) h += '<section class="card has-st">' + H("heart", "大家最想去", "yellow") +
       '<div id="rank"></div><a class="more" href="#spots">去景點頁按愛心 →</a></section>';
 

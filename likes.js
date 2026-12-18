@@ -48,7 +48,7 @@
   function pick(then) {
     var box = document.createElement("div");
     box.className = "picker";
-    box.innerHTML = '<div class="picker-card"><h2>你是誰？</h2><p class="muted small">選一次就會記住，之後按愛心都算你的。</p><div class="picker-row">' +
+    box.innerHTML = '<div class="picker-card"><h2>你是誰？</h2><p class="muted small">選一次就會記住，之後按愛心、勾行李、記分都算你的。</p><div class="picker-row">' +
       T.people.map(function (p) {
         return '<button data-id="' + p.id + '" style="--c:var(--p-' + p.id + ')">' + p.name + "</button>";
       }).join("") + '</div><button class="picker-x">取消</button></div>';

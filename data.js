@@ -22,11 +22,23 @@ window.TRIP = {
   // 全員都在的時段（畫在人員時間條上）
   overlap: { from: "2026-12-30T22:00", to: "2027-01-02T11:30", label: "全員都在：12/30 晚上～1/2 上午" },
 
-  // 住宿只寫大概區域
+  // 住宿：地址給大家複製、開 Naver 地圖（nv = 搜尋用的韓文地址）
   stays: [
-    { nights: ["2026-12-29"], who: ["lin", "gao"], area: "廣安里", status: "已訂" },
-    { nights: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], who: "all", area: "海雲台（海雲台站附近）", status: "已訂" },
-    { nights: ["2027-01-03", "2027-01-04"], who: ["lin", "gao"], area: "西面", status: "已訂" }
+    { nights: ["2026-12-29"], who: ["lin", "gao"], area: "廣安里", status: "已訂",
+      name: "Hotel 1（호텔 1）",
+      ko: "부산광역시 수영구 광안해변로 203",
+      en: "203 Gwanganhaebyeon-ro, Suyeong-gu, Busan",
+      nv: "부산광역시 수영구 광안해변로 203" },
+    { nights: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], who: "all", area: "海雲台（海雲台站附近）", status: "已訂",
+      name: "Urban Egg Haeundae / 어반에그 해운대",
+      ko: "부산 해운대구 우동1로20번길 53, 3층",
+      en: "3F, 53, Udong 1-ro 20beon-gil, Haeundae-gu, Busan 48087",
+      nv: "부산 해운대구 우동1로20번길 53" },
+    { nights: ["2027-01-03", "2027-01-04"], who: ["lin", "gao"], area: "西面", status: "已訂",
+      name: "Lion Hotel／라이온호텔",
+      ko: "부산광역시 부산진구 중앙대로691번가길 14-7",
+      en: "14-7, Jungang-daero 691beonga-gil, Busanjin-gu, Busan",
+      nv: "부산광역시 부산진구 중앙대로691번가길 14-7" }
   ],
 
   energy: { "🟢": "輕鬆", "🟡": "普通", "🔴": "很累" },
@@ -411,21 +423,18 @@ window.TRIP = {
     {
       icon: "thermo", title: "天氣",
       lead: "比台北冷很多，海邊風大。跨年夜要在海邊站好幾個小時，保暖最重要。",
-      rows: [
-        ["氣溫", "12 月 3～9°C，1 月 1～7°C，晚上接近 0°C"],
-        ["風", "1 月風最大，海邊體感更冷"],
-        ["下雨", "12 月最乾，機率低"],
-        ["日落", "約 17:20"]
-      ],
+      // 每日天氣：手機打開時抓 Open-Meteo 預報（海雲台），還沒有預報的日子顯示往年平均
+      forecast: { lat: 35.163, lon: 129.163, from: "2026-12-29", to: "2027-01-05",
+        avg: { "12": "平均 3～9°C", "01": "平均 1～7°C" } },
       items: [
         "帶：羽絨外套、圍巾、手套、毛帽、發熱衣、暖暖包",
-        "預報出發前 10 天才準，到時看下面連結"
+        "1 月風最大，海邊體感更冷；日落約 17:20"
       ],
       links: [
         { label: "Naver 釜山天氣", url: "https://search.naver.com/search.naver?query=%EB%B6%80%EC%82%B0+%EB%82%A0%EC%94%A8" },
         { label: "韓國氣象廳", url: "https://www.weather.go.kr/w/index.do" }
       ],
-      source: [{ label: "Weather Spark", url: "https://weatherspark.com/y/142699/Average-Weather-in-Busan-South-Korea-Year-Round" }]
+      source: [{ label: "Open-Meteo 預報", url: "https://open-meteo.com/" }, { label: "Weather Spark 往年平均", url: "https://weatherspark.com/y/142699/Average-Weather-in-Busan-South-Korea-Year-Round" }]
     },
     {
       icon: "won", title: "換錢",

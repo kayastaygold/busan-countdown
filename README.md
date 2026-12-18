@@ -7,6 +7,7 @@
 - 版面和動畫在 `style.css`，圖示在 `icons.js`，景點小圖在 `art.js`（都是自己畫的 SVG）
 - 景點文字在 `data.js` 的 `spots`：`short` 一句話、`facts` 幾個重點
 - 愛心按鈕在 `likes.js`，資料存在 Firebase Firestore
+- 總覽「住哪裡」的地址和 Naver 地圖搜尋字在 `data.js` 的 `stays`；行前「天氣」的每日預報由手機直接抓 [Open-Meteo](https://open-meteo.com/)（CC BY 4.0），沒預報的日子顯示 `forecast.avg`
 - 總覽的加分扣分表在 `scores.js`，每筆紀錄存在 Firestore 的 `scores`，總分是紀錄加總
 - 純靜態網頁，不需要建置
 

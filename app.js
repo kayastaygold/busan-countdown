@@ -116,12 +116,18 @@
         '<a class="more" href="#todo">看全部待辦 →</a></section>';
     }
 
-    h += '<section class="card has-st">' + H("home", "住哪一區", "lilac") + '<ul class="stays">' + T.stays.map(function (s) {
+    h += '<section class="card has-st">' + H("home", "住哪裡", "lilac") + '<ul class="stays">' + T.stays.map(function (s) {
       var last = s.nights[s.nights.length - 1];
       var out = new Date(kst(last + "T12:00").getTime() + 86400000).toISOString().slice(0, 10);
-      return "<li><b>" + md(s.nights[0]) + "–" + md(out) + "</b> " + esc(s.area) + " " + dots(s.who) +
-        (s.status !== "已訂" ? ' <span class="tag warn">' + esc(s.status) + "</span>" : "") + "</li>";
-    }).join("") + "</ul></section>";
+      var li = "<li><div class=\"stay-top\"><b>" + md(s.nights[0]) + "–" + md(out) + "</b> " + esc(s.area) + " " + dots(s.who) +
+        (s.status !== "已訂" ? ' <span class="tag warn">' + esc(s.status) + "</span>" : "") + "</div>";
+      if (s.name) li += '<div class="stay-name">' + esc(s.name) + "</div>";
+      [s.ko, s.en].forEach(function (a) {
+        if (a) li += '<button type="button" class="addr" data-copy="' + esc(a) + '"><span>' + esc(a) + '</span><i>' + I("check") + "複製</i></button>";
+      });
+      if (s.nv) li += '<div class="links"><a class="btn nv" data-nmap="' + esc(s.nv) + '" href="' + naver(s.nv) + '" target="_blank" rel="noopener">' + I("pin") + "Naver 地圖</a></div>";
+      return li + "</li>";
+    }).join("") + '</ul><p class="muted small">點地址就能複製，貼給計程車司機或地圖 App。</p></section>';
     return h;
   }
 
@@ -383,15 +389,65 @@
       '<p class="muted small center">打勾狀態由林這邊更新。</p>';
   }
 
+  // ---------- 每日天氣（Open-Meteo，免金鑰；存 3 小時） ----------
+  var WX_CODE = [[0, "☀️", "晴"], [2, "🌤️", "晴時多雲"], [3, "☁️", "陰"], [48, "🌫️", "霧"], [57, "🌦️", "毛毛雨"],
+    [67, "🌧️", "雨"], [77, "🌨️", "雪"], [82, "🌧️", "陣雨"], [86, "🌨️", "陣雪"], [99, "⛈️", "雷雨"]];
+  function wxCode(c) { for (var i = 0; i < WX_CODE.length; i++) if (c <= WX_CODE[i][0]) return WX_CODE[i]; return ["", "", ""]; }
+  function wxDates(f) {
+    var out = [], t = kst(f.from + "T12:00"), end = kst(f.to + "T12:00");
+    for (; t <= end; t = new Date(t.getTime() + 86400000)) out.push(new Date(t.getTime() + 9 * 3600000).toISOString().slice(0, 10));
+    return out;
+  }
+  function todayKst() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function wxRows(f, d) {
+    var today = todayKst(), map = {};
+    if (d && d.daily) d.daily.time.forEach(function (t, i) {
+      if (d.daily.temperature_2m_max[i] != null) map[t] = i;
+    });
+    var rows = wxDates(f).map(function (date) {
+      var i = map[date], c = i != null ? wxCode(d.daily.weather_code[i]) : null;
+      var h = '<li class="' + (date === today ? "now" : "") + (i == null ? " none" : "") + '"><b>' + md(date) + "<small>" + wd(date) + "</small></b>";
+      if (i == null) return h + '<span class="wx-ic">·</span><span class="wx-t muted">還沒預報・' + esc(f.avg[date.slice(5, 7)] || "") + "</span></li>";
+      var rain = d.daily.precipitation_probability_max[i], wind = d.daily.wind_speed_10m_max[i];
+      return h + '<span class="wx-ic" title="' + c[2] + '">' + c[1] + '</span><span class="wx-t"><em>' + Math.round(d.daily.temperature_2m_min[i]) + "°</em> / <em class=\"hi\">" +
+        Math.round(d.daily.temperature_2m_max[i]) + "°</em> " + c[2] + '</span><span class="wx-x">' +
+        (rain != null ? "☔ " + rain + "%" : "") + (wind != null ? "<br>💨 " + Math.round(wind) + " m/s" : "") + "</span></li>";
+    }).join("");
+    var note = !d ? "讀取預報中…" : d.err ? "預報讀不到，先看往年平均，或點下面的 Naver 天氣。" :
+      "預報約 16 天內才有，越接近越準。更新於 " + new Date(d.at).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+    return '<ul class="wx">' + rows + '</ul><p class="muted small">' + esc(note) + "</p>";
+  }
+  function paintWx(f, d) { var el = document.getElementById("wx"); if (el) el.innerHTML = wxRows(f, d); }
+  function loadWx(f) {
+    var key = "wx:" + f.from + ":" + f.to, cached = null;
+    try { cached = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+    if (cached && Date.now() - cached.at < 3 * 3600000) { paintWx(f, cached); return; }
+    if (cached) paintWx(f, cached);
+    var today = todayKst(), lastFc = new Date(kst(today + "T12:00").getTime() + 15 * 86400000 + 9 * 3600000).toISOString().slice(0, 10);
+    var end = f.to < lastFc ? f.to : lastFc;
+    if (end < f.from) { paintWx(f, { at: Date.now(), daily: null }); return; }
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + f.lat + "&longitude=" + f.lon +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max" +
+      "&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date=" + f.from + "&end_date=" + end;
+    fetch(url).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) {
+      var d = { at: Date.now(), daily: j.daily };
+      try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) {}
+      paintWx(f, d);
+    }).catch(function () { if (!cached) paintWx(f, { at: Date.now(), err: true }); });
+  }
+
   // ---------- 行前注意事項 ----------
   function prepView() {
     var tones = ["sky", "yellow", "pink", "lilac"];
     var pack = window.PACK && PACK.enabled ? '<section class="card has-st pack">' + H("check", "行李清單", "pink") +
       '<p class="muted small">自己的勾自己的，別人只看得到你勾了幾項。</p><div id="packbox"></div></section>' : "";
     if (pack) setTimeout(function () { PACK.paint(); PACK.load(); }, 0);
+    var fc = T.prep.find(function (x) { return x.forecast; });
+    if (fc) setTimeout(function () { loadWx(fc.forecast); }, 0);
     return pack + T.prep.map(function (sec, i) {
       return '<section class="card has-st prep">' + H(I.has(sec.icon) ? sec.icon : "bag", sec.title, tones[i % tones.length]) +
         (sec.lead ? "<p>" + esc(sec.lead) + "</p>" : "") +
+        (sec.forecast ? '<div id="wx">' + wxRows(sec.forecast, null) + "</div>" : "") +
         (sec.rows ? '<table class="tbl">' + sec.rows.map(function (r) {
           return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td></tr>";
         }).join("") + "</table>" : "") +
@@ -688,6 +744,36 @@
   }
   if (window.LIKES) LIKES.onChange(paintRank);
   window.addEventListener("hashchange", route);
+
+  // 複製地址
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? ok() : no(); } catch (e) { no(e); } finally { ta.remove(); }
+    });
+  }
+  app.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-copy]"); if (!c) return;
+    copyText(c.dataset.copy).then(function () {
+      app.querySelectorAll(".addr.done").forEach(function (x) { if (x !== c) x.classList.remove("done"); });
+      c.classList.remove("done"); void c.offsetWidth; c.classList.add("done");
+      c.querySelector("i").innerHTML = I("check") + "已複製"; buzz(15);
+      clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove("done"); c.querySelector("i").innerHTML = I("check") + "複製"; }, 1800);
+    }).catch(function () { c.classList.add("sel"); });
+  });
+  // Naver 地圖：手機先試著開 App，沒裝就留在網頁版
+  app.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-nmap]"); if (!a || !/Android|iPhone|iPad/i.test(navigator.userAgent)) return;
+    e.preventDefault();
+    var web = a.href, left = false;
+    function gone() { left = true; }
+    document.addEventListener("visibilitychange", gone, { once: true });
+    window.addEventListener("pagehide", gone, { once: true });
+    location.href = "nmap://search?query=" + encodeURIComponent(a.dataset.nmap) + "&appname=io.github.kayastaygold.busan";
+    setTimeout(function () { if (!left && !document.hidden) location.href = web; }, 1200);
+  });
 
   app.addEventListener("click", function (e) {
     var j = e.target.closest("[data-jump]"); if (!j) return;

@@ -263,6 +263,7 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .todo.done b { text-decoration: line-through; color: var(--text-2); }
 .prep ul, .beauty ul { padding-left: 20px; margin: 10px 0 0; font-size: 14px; }
 .prep li, .beauty li { margin: 4px 0; }
+.prep .wx li { margin: 0; }
 .prep li::marker, .beauty li::marker { color: var(--hot); }
 .prep .tbl td:first-child { width: 84px; white-space: nowrap; }
 
@@ -540,3 +541,34 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .sc-all .sc-scroll { max-height: 62vh; border-top: 0; }
 .sc-all h2 small { font-size: 14px; color: var(--text-2); font-weight: 700; }
 .sc-scroll .sc-when { min-width: 58px; font-size: 12px; }
+
+/* ---------- 住哪裡：地址複製 ---------- */
+.stays li { padding: 10px 0; }
+.stay-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.stay-name { font-weight: 800; font-size: 15px; margin: 6px 0 4px; }
+.addr { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; margin: 5px 0; padding: 7px 9px; font: inherit; font-size: 13.5px; line-height: 1.35;
+  color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer;
+  -webkit-user-select: text; user-select: text; transition: transform .08s, box-shadow .08s; }
+.addr span { flex: 1; word-break: keep-all; overflow-wrap: anywhere; }
+.addr i { flex: none; display: inline-flex; align-items: center; gap: 3px; font-style: normal; font-weight: 800; font-size: 12px; padding: 2px 8px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); }
+.addr i svg { width: 14px; height: 14px; }
+.addr:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.addr.done { background: #eafbf3; }
+.addr.done i { background: var(--teal); animation: pop .35s ease-out; }
+.addr.sel span { background: var(--yellow); }
+.stays .links { margin-top: 6px; }
+
+/* ---------- 每日天氣 ---------- */
+.wx, .prep .wx { list-style: none; padding: 0; margin: 10px 0 4px; font-size: 14px; }
+.wx li { display: grid; grid-template-columns: 52px 34px 1fr auto; align-items: center; gap: 6px; padding: 7px 4px; border-bottom: 1.5px dashed rgba(22, 19, 15, .25); font-size: 14px; }
+.wx li:last-child { border: 0; }
+.wx li b { font-family: var(--font-display); font-weight: 400; font-size: 16px; letter-spacing: .4px; line-height: 1.1; }
+.wx li b small { display: block; font-family: inherit; font-size: 11px; font-weight: 700; color: rgba(22, 19, 15, .6); letter-spacing: 0; }
+.wx-ic { font-size: 22px; text-align: center; }
+.wx-t em { font-style: normal; font-weight: 800; color: var(--blue); }
+.wx-t em.hi { color: var(--coral, #ff6b5a); }
+.wx-x { font-size: 12px; text-align: right; line-height: 1.4; white-space: nowrap; }
+.wx li.now { background: var(--yellow); border-radius: 8px; border: 2px solid var(--ink); }
+.wx li.none .wx-t { grid-column: 3 / 5; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .addr.done i { animation: none; } }

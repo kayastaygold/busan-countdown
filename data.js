@@ -364,7 +364,7 @@ window.TRIP = {
     { title: "元旦遊艇要在 1/1 還是改 1/2", note: "", result: "改到 1/2（六）晚上，羅搭不到", done: true },
     { title: "1/4 林、高要去哪", note: "慶州／影島／機張三選一", done: false },
     { title: "天空膠囊怎麼分組", note: "已訂 4 人座（16:30）＋2 人座（15:30），誰坐哪台還沒分", done: false },
-    { title: "Busan Pass 買哪種", note: "建議 Big 5（₩65,000），下單前以 Klook 價格為準", done: false },
+    { title: "Busan Pass 買哪種", note: "建議 Big 5（₩65,000），下單前以 Klook 價格為準", result: "大家都買好了", done: true },
     { title: "12/30 剪頭髮要不要排", note: "只有林", done: false }
   ],
 
@@ -373,7 +373,7 @@ window.TRIP = {
     { title: "天空膠囊 12/31（2 台）", deadline: "2026-12-01", note: "Klook 已訂，青沙浦出發：15:30 2 人座、16:30 4 人座。前 24 小時可免費取消", done: true },
     { title: "醫美診所預約", deadline: "", note: "1/2 上午或 12/31 早上，越早約越好", done: false },
     { title: "煙火遊艇 1/2 晚上（5 人）", deadline: "", note: "訂 20:30 以後的場次", done: false },
-    { title: "Busan Pass", deadline: "", note: "Klook 手機版", done: false },
+    { title: "Busan Pass", deadline: "", note: "Klook 手機版", result: "大家都買好了", done: true },
     { title: "西面住宿 1/3–1/5（林、高）", deadline: "", note: "已訂", done: true },
     { title: "吳、S 的班機", deadline: "", note: "", result: "12/30 10:50 抵達、1/3 10:00 起飛", done: true },
     { title: "跟海雲台房東確認入住時間", deadline: "2026-12-20", note: "房東要求出發前確認", done: false },

@@ -597,6 +597,7 @@
       (c.bad.length ? '<h3 class="cl-h bad">' + I("warn") + "要注意</h3>" + rows(c.bad, "cl-rev bad") : '<p class="muted small">查不到具體負評（不代表沒有）。</p>') +
       '<p class="cl-where">' + I("pin") + "<span>" + esc(c.where) + "</span></p>" +
       '<h3 class="cl-h">' + I("won") + "價目</h3>" +
+      (c.priceSrc ? '<p class="cl-src">' + esc(c.priceSrc) + "</p>" : "") +
       (c.prices && c.prices.length ? '<ul class="cl-prices">' + c.prices.map(function (p) {
         return "<li><span>" + esc(p[0]) + (p[2] ? "<small>" + esc(p[2]) + "</small>" : "") + "</span><b>" + esc(p[1]) + "</b></li>";
       }).join("") + "</ul>" : '<p class="muted small">查不到公開價目，要私訊問' + (c.links && c.links.length ? "（官方帳號在下面）" : "") + "。</p>") +

@@ -20,7 +20,7 @@ window.TRIP = {
   ],
 
   // 全員都在的時段（畫在人員時間條上）
-  overlap: { from: "2026-12-30T12:00", to: "2027-01-02T11:30", label: "全員都在：12/30 中午～1/2 上午" },
+  overlap: { from: "2026-12-30T15:00", to: "2027-01-02T11:30", label: "全員都在：12/30 下午～1/2 上午" },
 
   // 住宿：地址給大家複製、開 Naver 地圖（nv = 搜尋用的韓文地址）
   stays: [
@@ -29,7 +29,7 @@ window.TRIP = {
       ko: "부산광역시 수영구 광안해변로 203",
       en: "203 Gwanganhaebyeon-ro, Suyeong-gu, Busan",
       nv: "부산광역시 수영구 광안해변로 203" },
-    { nights: ["2026-12-29"], who: ["luo"], area: "還沒定", status: "待確認" },
+    { nights: ["2026-12-29"], who: ["luo"], area: "廣安里", status: "住處名稱待補" },
     { nights: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], who: "all", area: "海雲台（海雲台站附近）", status: "已訂",
       name: "Urban Egg Haeundae / 어반에그 해운대",
       ko: "부산 해운대구 우동1로20번길 53, 3층",
@@ -47,9 +47,9 @@ window.TRIP = {
   days: [
     {
       date: "2026-12-29", energy: "🟢", who: ["lin", "gao", "luo"],
-      summary: "羅、林、高抵達，林高住廣安里",
+      summary: "羅、林、高抵達，住廣安里",
       items: [
-        { time: "17:00", title: "羅抵達金海機場", who: ["luo"], flight: true, note: "羅這晚住哪裡待確認" },
+        { time: "17:00", title: "羅抵達金海機場", who: ["luo"], flight: true, note: "羅也住廣安里" },
         { time: "18:50", title: "林、高抵達金海機場", who: ["lin", "gao"], flight: true },
         { time: "晚上", title: "民樂水產市場晚餐", spot: "millak" },
         { time: "晚上", title: "廣安大橋夜景", spot: "gwangan" }
@@ -57,13 +57,14 @@ window.TRIP = {
     },
     {
       date: "2026-12-30", energy: "🟢", who: ["lin", "gao", "hong", "luo", "wu", "s"],
-      summary: "洪、吳、S 抵達，大家搬到海雲台",
+      summary: "洪、吳、S 抵達，大家搬到海雲台，羅下午會合",
       items: [
         { time: "06:10", title: "洪抵達", who: ["hong"], flight: true },
         { time: "早上", title: "洪：累就去 Spa Land 休息，或到廣安里吃早餐", spot: "spaland", who: ["hong"], note: "林、高住處沒辦法補眠。Spa Land 約 9:00 開" },
         { time: "上午", title: "廣安里早午餐，再一起去海雲台", spot: "gwangan", who: ["lin", "gao", "hong"] },
         { time: "10:50", title: "吳、S 抵達，計程車到海雲台", who: ["wu", "s"], flight: true },
-        { time: "中午", title: "海雲台 check-in、會合", who: "all", note: "房東說到了就能先去放行李；前一晚沒人住的話可以提早入住。羅從 12/29 住處過來" },
+        { time: "中午", title: "海雲台 check-in、會合", who: ["lin", "gao", "hong", "wu", "s"], note: "房東說到了就能先去放行李；前一晚沒人住的話可以提早入住" },
+        { time: "白天", title: "羅遠端上班，下午到海雲台會合", who: ["luo"] },
         { time: "", title: "剪頭髮（待定）", who: ["lin"], tbd: true },
         { time: "下午", title: "逛海雲台市場", spot: "haeundae-market", who: "all" },
         { time: "", title: "Lotte Outlet（想去再去）", spot: "lotte-outlet", optional: true, note: "計程車約 25–30 分" },
@@ -367,7 +368,7 @@ window.TRIP = {
     { title: "天空膠囊怎麼分組", note: "已訂 4 人座（16:30）＋2 人座（15:30），誰坐哪台還沒分", done: false },
     { title: "Busan Pass 買哪種", note: "建議 Big 5（₩65,000），下單前以 Klook 價格為準", result: "大家都買好了", done: true },
     { title: "12/30 剪頭髮要不要排", note: "只有林", done: false },
-    { title: "羅 12/29 晚上住哪裡", note: "羅改成 12/29 17:00 到", done: false }
+    { title: "羅 12/29 晚上住哪裡", note: "", result: "住廣安里；12/30 白天遠端上班，下午會合", done: true }
   ],
 
   // 要訂、要確認的事。deadline 用 YYYY-MM-DD，沒有就留空
